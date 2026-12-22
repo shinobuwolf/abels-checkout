@@ -42,6 +42,15 @@ input:focus{border-color:var(--b)}
 .err{min-height:24px;margin:10px 0 0;color:var(--r2);font-weight:600;font-size:15px}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.how{margin-top:22px;background:rgba(255,255,255,.14);border-radius:18px;color:#fff;text-align:left}
+.how summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;font-weight:600}
+.how summary::-webkit-details-marker{display:none}
+.how summary img{width:40px;height:40px;border-radius:9px;flex:none}
+.how summary span{flex:1}.how summary small{display:block;font-weight:400;font-size:14px;color:#FFE3E4}
+.how summary::after{content:"+";font-size:24px;line-height:1}
+.how[open] summary::after{content:"−"}
+.how ol{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how li{margin-bottom:6px}
 .foot{color:#FFE3E4;font-size:13px;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace}
 </style>
 </head>
@@ -68,6 +77,13 @@ input:focus{border-color:var(--b)}
     <label class="rem"><input type="checkbox" id="rem" checked> Remember me on this device</label>
     <p class="err" id="err" role="alert"></p>
   </form>
+  <details class="how">
+    <summary><img src="apple-touch-icon.png" alt=""><span>Add to Home Screen<small>Install this as an app on your phone</small></span></summary>
+    <ol>
+      <li><b>iPhone (Safari):</b> tap the Share button, then "Add to Home Screen".</li>
+      <li><b>Android (Chrome):</b> tap the ⋮ menu, then "Install app" or "Add to Home Screen".</li>
+    </ol>
+  </details>
   <p class="foot">401 Unauthorized</p>
 </main>
 <script>
