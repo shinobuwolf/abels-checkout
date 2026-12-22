@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abel's Checkout</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E3000B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abel's Checkout">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFCF00;--y2:#C79F00;--r:#E3000B;--r2:#A80008;--b:#0055BF;--ink:#1B1B1F;--soft:#5B5D66;--bg:#FBEDBE;--line:#E2D29C}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--r);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+body.auto main{visibility:hidden}
+main{width:100%;max-width:400px;text-align:center}
+.lock{width:120px;margin:0 auto 6px;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.lock.open .shackle{transform:translateY(-14px)}
+.shackle{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
+h1{color:#fff;font-size:34px;font-weight:700;margin:0;line-height:1.05;letter-spacing:-.3px}
+.sub{color:#FFE3E4;font-size:17px;margin:8px auto 30px;max-width:300px;text-wrap:balance}
+form{position:relative;background:var(--bg);border-radius:24px;padding:26px 20px 20px;box-shadow:0 8px 0 var(--r2)}
+form::before{content:"";position:absolute;left:16px;right:16px;top:-9px;height:12px;background:radial-gradient(circle at 50% 60%,var(--bg) 0 7px,transparent 7.5px) 0 0/34px 12px space no-repeat;filter:drop-shadow(0 2px 0 var(--line))}
+label{display:block;text-align:left;font-weight:600;font-size:15px;margin:0 0 6px 4px}
+.field{display:flex;gap:8px}
+input[type=password],input[type=text]{flex:1;min-width:0;font:600 20px "JetBrains Mono",ui-monospace,monospace;padding:12px 14px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--b)}
+.eye{width:52px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.eye:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.go{width:100%;margin-top:16px;font:700 20px Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--y);border:0;border-radius:16px;padding:14px;box-shadow:0 5px 0 var(--y2);cursor:pointer}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--y2)}
+.go[disabled]{opacity:.7}
+.rem{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:15px;color:var(--soft);cursor:pointer}
+.rem input{width:20px;height:20px;accent-color:var(--r)}
+.err{min-height:24px;margin:10px 0 0;color:var(--r2);font-weight:600;font-size:15px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.foot{color:#FFE3E4;font-size:13px;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace}
+</style>
+</head>
+<body class="auto">
+<main>
+  <svg class="lock" id="lock" viewBox="0 0 120 130" aria-hidden="true">
+    <path class="shackle" d="M32 62V40a28 28 0 0 1 56 0v22" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <rect x="34" y="50" width="16" height="12" rx="3" fill="var(--y2)"/><rect x="70" y="50" width="16" height="12" rx="3" fill="var(--y2)"/>
+    <rect x="14" y="58" width="92" height="66" rx="12" fill="var(--y)"/>
+    <rect x="14" y="108" width="92" height="16" rx="8" fill="var(--y2)" opacity=".55"/>
+    <circle cx="60" cy="84" r="9" fill="var(--ink)"/><rect x="56" y="86" width="8" height="18" rx="3" fill="var(--ink)"/>
+  </svg>
+  <h1>Abel's Checkout</h1>
+  <p class="sub">Enter the secret code.</p>
+  <form id="f" autocomplete="off">
+    <label for="pw">Password</label>
+    <div class="field">
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <button type="button" class="eye" id="eye" aria-label="Show password">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="go" id="go" type="submit">Unlock →</button>
+    <label class="rem"><input type="checkbox" id="rem" checked> Remember me on this device</label>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="foot">401 Unauthorized</p>
+</main>
+<script>
+(() => {
+  const KEY = 'tb-unlock';
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const enc = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+  let blob;
+  const load = () => blob || (blob = fetch('app.enc', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }));
+
+  async function open(rawKey) {
+    const p = await load();
+    const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
+    return new TextDecoder().decode(plain);
+  }
+  function show(html) {
+    document.open(); document.write(html); document.close();
+  }
+  async function derive(pw) {
+    const p = await load();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(p.salt), iterations: p.iter }, base, 256);
+  }
+
+  const $ = id => document.getElementById(id);
+  const ready = () => { document.body.classList.remove('auto'); };
+
+  // Auto-unlock if this device was remembered
+  const saved = localStorage.getItem(KEY);
+  if (saved) open(b64(saved)).then(show).catch(() => { localStorage.removeItem(KEY); ready(); });
+  else ready();
+
+  $('eye').onclick = () => { const i = $('pw'); i.type = i.type === 'password' ? 'text' : 'password'; $('eye').setAttribute('aria-label', i.type === 'password' ? 'Show password' : 'Hide password'); i.focus(); };
+
+  $('f').onsubmit = async e => {
+    e.preventDefault();
+    const pw = $('pw').value; if (!pw) return;
+    $('go').disabled = true; $('go').textContent = 'Checking…'; $('err').textContent = '';
+    try {
+      const raw = await derive(pw);
+      const html = await open(raw);
+      if ($('rem').checked) localStorage.setItem(KEY, enc(raw));
+      $('lock').classList.add('open');
+      setTimeout(() => show(html), 450);
+    } catch (err) {
+      $('go').disabled = false; $('go').textContent = 'Unlock →';
+      $('err').textContent = err.message === 'missing' ? 'App could not be loaded. Check your connection.' : 'Wrong password. Nice try!';
+      const f = $('f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      $('pw').select();
+    }
+  };
+})();
+</script>
+</body>
+</html>
