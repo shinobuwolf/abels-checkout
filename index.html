@@ -28,7 +28,7 @@ main{width:100%;max-width:400px;text-align:center;margin:auto 0}
 .lock.open .shackle{transform:translateY(-14px)}
 .shackle{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
 h1{color:#fff;font-size:34px;font-weight:700;margin:0;line-height:1.05;letter-spacing:-.3px}
-.sub{color:#FFE3E4;font-size:17px;margin:8px auto 30px;max-width:300px;text-wrap:balance}
+.sub{color:#fff;font-size:17px;margin:8px auto 30px;max-width:300px;text-wrap:balance}
 form{position:relative;background:var(--bg);border-radius:24px;padding:26px 20px 20px;box-shadow:0 8px 0 var(--r2)}
 form::before{content:"";position:absolute;left:16px;right:16px;top:-9px;height:12px;background:radial-gradient(circle at 50% 60%,var(--bg) 0 7px,transparent 7.5px) 0 0/34px 12px space no-repeat;filter:drop-shadow(0 2px 0 var(--line))}
 label{display:block;text-align:left;font-weight:600;font-size:15px;margin:0 0 6px 4px}
@@ -54,7 +54,7 @@ input:focus{border-color:var(--b)}
 .how[open] summary::after{content:"−"}
 .how ol{margin:0;padding:0 16px 14px 36px;font-size:15px}
 .how li{margin-bottom:6px}
-.foot{color:#FFE3E4;font-size:13px;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.foot{color:#fff;font-size:13px;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace}
 </style>
 </head>
 <body class="auto">
@@ -91,6 +91,8 @@ input:focus{border-color:var(--b)}
 </main>
 <script>
 (() => {
+  // Don't run inside someone else's page (clickjacking)
+  if (top !== self && location.hostname.endsWith('github.io')) { document.body.innerHTML = ''; return; }
   const KEY = 'tb-unlock';
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const enc = u => btoa(String.fromCharCode(...new Uint8Array(u)));
