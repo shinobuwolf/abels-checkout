@@ -95,7 +95,9 @@ input:focus{border-color:var(--b)}
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const enc = u => btoa(String.fromCharCode(...new Uint8Array(u)));
   let blob;
-  const load = () => blob || (blob = fetch('app.enc', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }));
+  const load = () => blob || (blob = fetch('app.enc', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('missing'); return r.json(); })
+    .catch(() => { blob = null; throw new Error('missing'); }));
 
   async function open(rawKey) {
     const p = await load();
@@ -112,12 +114,19 @@ input:focus{border-color:var(--b)}
     return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(p.salt), iterations: p.iter }, base, 256);
   }
 
-  const $ = id => document.getElementById(id);
-  const ready = () => { document.body.classList.remove('auto'); };
 
   // Auto-unlock if this device was remembered
   const saved = localStorage.getItem(KEY);
-  if (saved) open(b64(saved)).then(show).catch(() => { localStorage.removeItem(KEY); ready(); });
+  const $ = id => document.getElementById(id);
+  const ready = () => { document.body.classList.remove('auto'); };
+
+  // Only forget the key if it really doesn't fit (wrong key), not on a loading problem
+  if (saved) open(b64(saved)).then(show).catch(err => {
+    if (err.message === 'missing') $('err').textContent = 'App could not be loaded. Check your connection and try again.';
+    if (err.message === 'missing') addEventListener('online', () => location.reload(), { once: true });
+    else localStorage.removeItem(KEY);
+    ready();
+  });
   else ready();
 
   $('eye').onclick = () => { const i = $('pw'); i.type = i.type === 'password' ? 'text' : 'password'; $('eye').setAttribute('aria-label', i.type === 'password' ? 'Show password' : 'Hide password'); i.focus(); };
