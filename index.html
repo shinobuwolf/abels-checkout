@@ -20,9 +20,9 @@
 :root{color-scheme:light only;--y:#FFCF00;--y2:#C79F00;--r:#E3000B;--r2:#A80008;--b:#0055BF;--ink:#1B1B1F;--soft:#5B5D66;--bg:#FBEDBE;--line:#E2D29C}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--r);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--r);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px));min-height:100%;height:auto}
 body.auto main{visibility:hidden}
-main{width:100%;max-width:400px;text-align:center}
+main{width:100%;max-width:400px;text-align:center;margin:auto 0}
 .lock{width:120px;margin:0 auto 6px;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
 .lock.open .shackle{transform:translateY(-14px)}
 .shackle{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}
