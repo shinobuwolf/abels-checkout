@@ -42,17 +42,18 @@ input:focus{border-color:var(--b)}
 .go[disabled]{opacity:.7}
 .rem{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:15px;color:var(--soft);cursor:pointer}
 .rem input{width:20px;height:20px;accent-color:var(--r)}
-.err{min-height:24px;margin:10px 0 0;color:var(--r2);font-weight:600;font-size:15px}
+.err{margin:10px 0 0;color:var(--r2);font-weight:600;font-size:15px}
+.err:empty{display:none}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .how{margin-top:22px;background:#fff;border-radius:18px;color:var(--ink);text-align:left;box-shadow:0 6px 0 var(--r2)}
-.how summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;font-weight:600}
+.how summary{display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;list-style:none;font-weight:600}
 .how summary::-webkit-details-marker{display:none}
 .how summary img{width:40px;height:40px;border-radius:9px;flex:none}
 .how summary span{flex:1}.how summary small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .how summary::after{content:"+";font-size:24px;line-height:1}
 .how[open] summary::after{content:"−"}
-.how ol{margin:0;padding:0 16px 14px 36px;font-size:15px}
+.how ol{margin:0;padding:0 20px 16px 40px;font-size:15px}
 .how li{margin-bottom:6px}
 .foot{color:#fff;font-size:13px;margin-top:22px;font-family:"JetBrains Mono",ui-monospace,monospace}
 </style>
